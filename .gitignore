@@ -89,3 +89,4 @@ typeScript/
 .env.example
 .env.sample
 .env.template
+!.env.example

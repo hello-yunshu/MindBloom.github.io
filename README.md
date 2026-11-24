@@ -76,14 +76,10 @@ npm install
 
 #### 4. 配置环境变量
 
-直接编辑 `.env` 文件，配置以下关键参数：
+首次使用先从模板复制，再编辑 `.env` 文件：
 
 ```bash
-# 编辑环境变量文件
-# 可以使用任何文本编辑器，例如：
-# Windows: notepad .env
-# macOS: open -e .env
-# Linux: nano .env
+cp .env.example .env
 ```
 
 配置以下关键参数：
