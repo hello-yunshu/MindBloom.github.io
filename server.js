@@ -237,9 +237,13 @@ async function insertInitialData() {
       // 检查是否已有用户数据
       const [users] = await connection.execute('SELECT COUNT(*) as count FROM users');
       if (users[0].count === 0) {
-        // 从环境变量读取默认用户名密码
+        // 从环境变量读取默认用户名密码；初始口令必须显式提供，仓库里不放默认值。
         const defaultUsername = process.env.DEFAULT_USERNAME || 'admin';
-        const defaultPassword = process.env.DEFAULT_PASSWORD || 'mindbloom2025';
+        const defaultPassword = process.env.DEFAULT_PASSWORD;
+        if (!defaultPassword) {
+          console.error(`[${new Date().toISOString()}] ❌ DEFAULT_PASSWORD 未配置：首次初始化必须显式设置该环境变量，已拒绝创建默认用户`);
+          process.exit(1);
+        }
         
         // 对密码进行哈希处理
         const hashedPassword = await bcrypt.hash(defaultPassword, 10);

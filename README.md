@@ -93,7 +93,7 @@ cp .env.example .env
 
 - **应用配置**
   - `DEFAULT_USERNAME`: 默认用户名（默认：admin）
-  - `DEFAULT_PASSWORD`: 默认密码（默认：mindbloom2025，建议修改）
+  - `DEFAULT_PASSWORD`: 首次初始化的管理员密码（必填，无默认值；未设置时拒绝创建默认用户）
 
 - **AI配置（可选）**
   - `QWEN_API_KEY`: Qwen API密钥（可选，不配置则使用模拟AI）
@@ -151,8 +151,8 @@ MindBloom.github.io/
 ### 核心功能说明
 
 #### 1. 用户认证
-- 默认用户名：`admin`
-- 默认密码：`mindbloom2025`
+- 默认用户名：`admin`（可用 `DEFAULT_USERNAME` 覆盖）
+- 初始密码：由 `DEFAULT_PASSWORD` 环境变量指定，仓库不提供默认值
 - 可在用户设置中修改用户名和密码
 
 #### 2. 数据管理
